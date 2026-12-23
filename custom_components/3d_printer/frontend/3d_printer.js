@@ -7,7 +7,7 @@
   if (window.__printer3dFrontendLoaded) return;
   window.__printer3dFrontendLoaded = true;
 
-  const VERSION = "0.1.0";
+  const VERSION = "0.1.1";
   const F = { PAUSE: 1, RESUME: 2, STOP: 4 };
   const ACTIVE = ["preparing", "printing", "paused", "attention"];
 
@@ -701,10 +701,12 @@
     if (!line) {
       line = document.createElement("div");
       line.className = "printer-3d-line";
-      line.style.cssText = "position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none";
+      line.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none";
       line.innerHTML = `<div style="position:absolute;left:0;bottom:0;height:3px;background:var(--tile-color);transition:width 1s linear"></div>`;
       haCard.append(line);
     }
+    // Follow the card's rounded corners. `inherit` doesn't: a slotted element inherits from the slot.
+    line.style.borderRadius = getComputedStyle(haCard).borderRadius;
     line.firstElementChild.style.width = `${Math.min(100, Math.max(0, pct))}%`;
   };
   const drawText = (card, haCard, s) => {
