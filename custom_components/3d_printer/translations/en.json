@@ -1,0 +1,269 @@
+{
+  "title": "3D Printer",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a 3D printer",
+        "description": "Choose the device of your printer. Bambu Lab, PrusaLink, OctoPrint and Moonraker (Klipper) are matched automatically in the next step; for other brands the matching is a best guess you can correct. Leave empty to pick every entity yourself.",
+        "data": {
+          "source_device": "Printer"
+        }
+      },
+      "entities": {
+        "title": "Check the entities",
+        "description": "{found} entities were filled in automatically. Change anything that is wrong; empty fields are skipped.",
+        "data": {
+          "name": "Name",
+          "auto_discover": "Keep matching new entities automatically"
+        },
+        "data_description": {
+          "auto_discover": "With this on, a control or sensor that appears later is picked up by itself."
+        },
+        "sections": {
+          "printer": {
+            "name": "Printer",
+            "data": {
+              "status": "Status",
+              "stage": "Current stage",
+              "camera": "Camera",
+              "light": "Light",
+              "door": "Door",
+              "speed": "Speed",
+              "pause": "Pause button",
+              "resume": "Resume button",
+              "stop": "Stop button",
+              "nozzle_size": "Nozzle size",
+              "nozzle_type": "Nozzle type",
+              "total_time": "Total print time",
+              "alerts": "Alerts"
+            }
+          },
+          "job": {
+            "name": "Print job",
+            "data": {
+              "job_name": "Name of the print",
+              "image": "Picture of the print",
+              "progress": "Progress",
+              "start_time": "Start time",
+              "finish_time": "Finish time",
+              "remaining_time": "Remaining time",
+              "current_layer": "Current layer",
+              "total_layers": "Number of layers",
+              "weight": "Weight",
+              "length": "Filament length"
+            }
+          },
+          "temperatures": {
+            "name": "Temperatures",
+            "data": {
+              "nozzle_temperature": "Nozzle",
+              "nozzle_target_temperature": "Nozzle target",
+              "left_nozzle_temperature": "Left nozzle",
+              "left_nozzle_target_temperature": "Left nozzle target",
+              "right_nozzle_temperature": "Right nozzle",
+              "right_nozzle_target_temperature": "Right nozzle target",
+              "bed_temperature": "Bed",
+              "bed_target_temperature": "Bed target",
+              "chamber_temperature": "Chamber",
+              "chamber_target_temperature": "Chamber target"
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "no_status": "Choose the sensor with the printer's status, under Printer."
+    },
+    "abort": {
+      "already_configured": "This printer has already been added."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Printer entities",
+        "data": {
+          "auto_discover": "Keep matching new entities automatically"
+        },
+        "data_description": {
+          "auto_discover": "With this on, a control or sensor that appears later is picked up by itself."
+        },
+        "sections": {
+          "printer": {
+            "name": "Printer",
+            "data": {
+              "status": "Status",
+              "stage": "Current stage",
+              "camera": "Camera",
+              "light": "Light",
+              "door": "Door",
+              "speed": "Speed",
+              "pause": "Pause button",
+              "resume": "Resume button",
+              "stop": "Stop button",
+              "nozzle_size": "Nozzle size",
+              "nozzle_type": "Nozzle type",
+              "total_time": "Total print time",
+              "alerts": "Alerts"
+            }
+          },
+          "job": {
+            "name": "Print job",
+            "data": {
+              "job_name": "Name of the print",
+              "image": "Picture of the print",
+              "progress": "Progress",
+              "start_time": "Start time",
+              "finish_time": "Finish time",
+              "remaining_time": "Remaining time",
+              "current_layer": "Current layer",
+              "total_layers": "Number of layers",
+              "weight": "Weight",
+              "length": "Filament length"
+            }
+          },
+          "temperatures": {
+            "name": "Temperatures",
+            "data": {
+              "nozzle_temperature": "Nozzle",
+              "nozzle_target_temperature": "Nozzle target",
+              "left_nozzle_temperature": "Left nozzle",
+              "left_nozzle_target_temperature": "Left nozzle target",
+              "right_nozzle_temperature": "Right nozzle",
+              "right_nozzle_target_temperature": "Right nozzle target",
+              "bed_temperature": "Bed",
+              "bed_target_temperature": "Bed target",
+              "chamber_temperature": "Chamber",
+              "chamber_target_temperature": "Chamber target"
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "no_status": "Choose the sensor with the printer's status, under Printer."
+    }
+  },
+  "entity_component": {
+    "_": {
+      "name": "3D Printer",
+      "state": {
+        "offline": "Offline",
+        "idle": "Idle",
+        "preparing": "Preparing",
+        "printing": "Printing",
+        "paused": "Paused",
+        "attention": "Needs attention",
+        "finished": "Finished",
+        "cancelled": "Cancelled",
+        "failed": "Failed",
+        "error": "Error"
+      },
+      "state_attributes": {
+        "job_name": {
+          "name": "Name of the print"
+        },
+        "stage": {
+          "name": "Current stage"
+        },
+        "progress": {
+          "name": "Progress"
+        },
+        "start_time": {
+          "name": "Start time"
+        },
+        "finish_time": {
+          "name": "Finish time"
+        },
+        "remaining_time": {
+          "name": "Remaining time"
+        },
+        "current_layer": {
+          "name": "Current layer"
+        },
+        "total_layers": {
+          "name": "Number of layers"
+        },
+        "door": {
+          "name": "Door"
+        },
+        "alerts": {
+          "name": "Alerts"
+        },
+        "nozzle_temperature": {
+          "name": "Nozzle"
+        },
+        "nozzle_target_temperature": {
+          "name": "Nozzle target"
+        },
+        "left_nozzle_temperature": {
+          "name": "Left nozzle"
+        },
+        "left_nozzle_target_temperature": {
+          "name": "Left nozzle target"
+        },
+        "right_nozzle_temperature": {
+          "name": "Right nozzle"
+        },
+        "right_nozzle_target_temperature": {
+          "name": "Right nozzle target"
+        },
+        "bed_temperature": {
+          "name": "Bed"
+        },
+        "bed_target_temperature": {
+          "name": "Bed target"
+        },
+        "chamber_temperature": {
+          "name": "Chamber"
+        },
+        "chamber_target_temperature": {
+          "name": "Chamber target"
+        },
+        "temperature_unit": {
+          "name": "Temperature unit"
+        },
+        "active_filament": {
+          "name": "Active filament"
+        },
+        "filament_units": {
+          "name": "Filament units"
+        },
+        "raw_state": {
+          "name": "Raw state"
+        },
+        "entities": {
+          "name": "Entities"
+        },
+        "active_alerts": {
+          "name": "Active alerts"
+        },
+        "alert_messages": {
+          "name": "Messages"
+        },
+        "source_device": {
+          "name": "Source device"
+        }
+      }
+    }
+  },
+  "services": {
+    "pause": {
+      "name": "Pause",
+      "description": "Pauses the print."
+    },
+    "resume": {
+      "name": "Resume",
+      "description": "Resumes a paused print."
+    },
+    "stop": {
+      "name": "Stop",
+      "description": "Stops the print. A stopped print cannot be resumed."
+    }
+  },
+  "exceptions": {
+    "role_missing": {
+      "message": "This printer has no entity for {role}. Add one in the integration options."
+    }
+  }
+}

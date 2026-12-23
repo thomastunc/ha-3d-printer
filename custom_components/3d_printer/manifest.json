@@ -1,0 +1,18 @@
+{
+  "domain": "3d_printer",
+  "name": "3D Printer",
+  "after_dependencies": [
+    "frontend",
+    "http"
+  ],
+  "codeowners": [
+    "@thomastunc"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/thomastunc/ha-3d-printer",
+  "integration_type": "device",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/thomastunc/ha-3d-printer/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

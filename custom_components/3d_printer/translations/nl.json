@@ -1,0 +1,269 @@
+{
+  "title": "3D-printer",
+  "config": {
+    "step": {
+      "user": {
+        "title": "3D-printer toevoegen",
+        "description": "Kies het apparaat van je printer. Bambu Lab, PrusaLink, OctoPrint en Moonraker (Klipper) worden in de volgende stap automatisch gekoppeld; voor andere merken is het een gok die je kunt verbeteren. Laat leeg om alle entiteiten zelf te kiezen.",
+        "data": {
+          "source_device": "Printer"
+        }
+      },
+      "entities": {
+        "title": "Controleer de entiteiten",
+        "description": "{found} entiteiten zijn automatisch ingevuld. Pas aan wat niet klopt; lege velden worden overgeslagen.",
+        "data": {
+          "name": "Naam",
+          "auto_discover": "Nieuwe entiteiten automatisch blijven koppelen"
+        },
+        "data_description": {
+          "auto_discover": "Hiermee wordt een knop of sensor die er later bij komt vanzelf opgepakt."
+        },
+        "sections": {
+          "printer": {
+            "name": "Printer",
+            "data": {
+              "status": "Status",
+              "stage": "Huidige fase",
+              "camera": "Camera",
+              "light": "Licht",
+              "door": "Deur",
+              "speed": "Snelheid",
+              "pause": "Pauzeknop",
+              "resume": "Hervatknop",
+              "stop": "Stopknop",
+              "nozzle_size": "Nozzlegrootte",
+              "nozzle_type": "Nozzletype",
+              "total_time": "Totale printtijd",
+              "alerts": "Meldingen"
+            }
+          },
+          "job": {
+            "name": "Print",
+            "data": {
+              "job_name": "Naam van de print",
+              "image": "Afbeelding van de print",
+              "progress": "Voortgang",
+              "start_time": "Starttijd",
+              "finish_time": "Eindtijd",
+              "remaining_time": "Resterende tijd",
+              "current_layer": "Huidige laag",
+              "total_layers": "Aantal lagen",
+              "weight": "Gewicht",
+              "length": "Lengte filament"
+            }
+          },
+          "temperatures": {
+            "name": "Temperaturen",
+            "data": {
+              "nozzle_temperature": "Nozzle",
+              "nozzle_target_temperature": "Nozzle, doel",
+              "left_nozzle_temperature": "Linkernozzle",
+              "left_nozzle_target_temperature": "Linkernozzle, doel",
+              "right_nozzle_temperature": "Rechternozzle",
+              "right_nozzle_target_temperature": "Rechternozzle, doel",
+              "bed_temperature": "Bed",
+              "bed_target_temperature": "Bed, doel",
+              "chamber_temperature": "Kamer",
+              "chamber_target_temperature": "Kamer, doel"
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "no_status": "Kies onder Printer de sensor met de status van de printer."
+    },
+    "abort": {
+      "already_configured": "Deze printer is al toegevoegd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Entiteiten van de printer",
+        "data": {
+          "auto_discover": "Nieuwe entiteiten automatisch blijven koppelen"
+        },
+        "data_description": {
+          "auto_discover": "Hiermee wordt een knop of sensor die er later bij komt vanzelf opgepakt."
+        },
+        "sections": {
+          "printer": {
+            "name": "Printer",
+            "data": {
+              "status": "Status",
+              "stage": "Huidige fase",
+              "camera": "Camera",
+              "light": "Licht",
+              "door": "Deur",
+              "speed": "Snelheid",
+              "pause": "Pauzeknop",
+              "resume": "Hervatknop",
+              "stop": "Stopknop",
+              "nozzle_size": "Nozzlegrootte",
+              "nozzle_type": "Nozzletype",
+              "total_time": "Totale printtijd",
+              "alerts": "Meldingen"
+            }
+          },
+          "job": {
+            "name": "Print",
+            "data": {
+              "job_name": "Naam van de print",
+              "image": "Afbeelding van de print",
+              "progress": "Voortgang",
+              "start_time": "Starttijd",
+              "finish_time": "Eindtijd",
+              "remaining_time": "Resterende tijd",
+              "current_layer": "Huidige laag",
+              "total_layers": "Aantal lagen",
+              "weight": "Gewicht",
+              "length": "Lengte filament"
+            }
+          },
+          "temperatures": {
+            "name": "Temperaturen",
+            "data": {
+              "nozzle_temperature": "Nozzle",
+              "nozzle_target_temperature": "Nozzle, doel",
+              "left_nozzle_temperature": "Linkernozzle",
+              "left_nozzle_target_temperature": "Linkernozzle, doel",
+              "right_nozzle_temperature": "Rechternozzle",
+              "right_nozzle_target_temperature": "Rechternozzle, doel",
+              "bed_temperature": "Bed",
+              "bed_target_temperature": "Bed, doel",
+              "chamber_temperature": "Kamer",
+              "chamber_target_temperature": "Kamer, doel"
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "no_status": "Kies onder Printer de sensor met de status van de printer."
+    }
+  },
+  "entity_component": {
+    "_": {
+      "name": "3D-printer",
+      "state": {
+        "offline": "Offline",
+        "idle": "Inactief",
+        "preparing": "Voorbereiden",
+        "printing": "Printen",
+        "paused": "Gepauzeerd",
+        "attention": "Aandacht nodig",
+        "finished": "Klaar",
+        "cancelled": "Geannuleerd",
+        "failed": "Mislukt",
+        "error": "Fout"
+      },
+      "state_attributes": {
+        "job_name": {
+          "name": "Naam van de print"
+        },
+        "stage": {
+          "name": "Huidige fase"
+        },
+        "progress": {
+          "name": "Voortgang"
+        },
+        "start_time": {
+          "name": "Starttijd"
+        },
+        "finish_time": {
+          "name": "Eindtijd"
+        },
+        "remaining_time": {
+          "name": "Resterende tijd"
+        },
+        "current_layer": {
+          "name": "Huidige laag"
+        },
+        "total_layers": {
+          "name": "Aantal lagen"
+        },
+        "door": {
+          "name": "Deur"
+        },
+        "alerts": {
+          "name": "Meldingen"
+        },
+        "nozzle_temperature": {
+          "name": "Nozzle"
+        },
+        "nozzle_target_temperature": {
+          "name": "Nozzle, doel"
+        },
+        "left_nozzle_temperature": {
+          "name": "Linkernozzle"
+        },
+        "left_nozzle_target_temperature": {
+          "name": "Linkernozzle, doel"
+        },
+        "right_nozzle_temperature": {
+          "name": "Rechternozzle"
+        },
+        "right_nozzle_target_temperature": {
+          "name": "Rechternozzle, doel"
+        },
+        "bed_temperature": {
+          "name": "Bed"
+        },
+        "bed_target_temperature": {
+          "name": "Bed, doel"
+        },
+        "chamber_temperature": {
+          "name": "Kamer"
+        },
+        "chamber_target_temperature": {
+          "name": "Kamer, doel"
+        },
+        "temperature_unit": {
+          "name": "Temperatuureenheid"
+        },
+        "active_filament": {
+          "name": "Actief filament"
+        },
+        "filament_units": {
+          "name": "Filamenthouders"
+        },
+        "raw_state": {
+          "name": "Ruwe status"
+        },
+        "entities": {
+          "name": "Entiteiten"
+        },
+        "active_alerts": {
+          "name": "Actieve meldingen"
+        },
+        "alert_messages": {
+          "name": "Berichten"
+        },
+        "source_device": {
+          "name": "Bronapparaat"
+        }
+      }
+    }
+  },
+  "services": {
+    "pause": {
+      "name": "Pauzeren",
+      "description": "Pauzeert de print."
+    },
+    "resume": {
+      "name": "Hervatten",
+      "description": "Hervat een gepauzeerde print."
+    },
+    "stop": {
+      "name": "Stoppen",
+      "description": "Stopt de print. Een gestopte print kan niet worden hervat."
+    }
+  },
+  "exceptions": {
+    "role_missing": {
+      "message": "Deze printer heeft geen entiteit voor {role}. Voeg die toe bij de opties van de integratie."
+    }
+  }
+}

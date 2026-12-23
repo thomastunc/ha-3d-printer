@@ -1,0 +1,60 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+jobs:
+  hassfest:
+    name: Hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    name: HACS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+          # Not in home-assistant/brands (yet).
+          ignore: brands
+
+  icons:
+    name: Icons exist in MDI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          npm pack @mdi/svg --silent >/dev/null && tar xzf mdi-svg-*.tgz
+          missing=0
+          for icon in $(grep -oh '"mdi:[a-z0-9-]*"' custom_components/3d_printer/icons.json | tr -d '"' | sort -u); do
+            [ -f "package/svg/${icon#mdi:}.svg" ] || { echo "Missing: $icon"; missing=1; }
+          done
+          exit $missing
+
+  frontend:
+    name: Frontend syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: node --check custom_components/3d_printer/frontend/3d_printer.js
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements_test.txt
+      - run: pytest -q

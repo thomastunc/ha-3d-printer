@@ -1,0 +1,12 @@
+pause:
+  target:
+    entity:
+      domain: 3d_printer
+resume:
+  target:
+    entity:
+      domain: 3d_printer
+stop:
+  target:
+    entity:
+      domain: 3d_printer

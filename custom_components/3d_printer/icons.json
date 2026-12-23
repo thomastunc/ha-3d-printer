@@ -1,0 +1,27 @@
+{
+  "entity_component": {
+    "_": {
+      "default": "mdi:printer-3d",
+      "state": {
+        "offline": "mdi:printer-3d-off",
+        "preparing": "mdi:printer-3d-nozzle",
+        "printing": "mdi:printer-3d-nozzle",
+        "paused": "mdi:printer-3d-nozzle",
+        "attention": "mdi:printer-3d-nozzle-alert",
+        "failed": "mdi:printer-3d-nozzle-alert",
+        "error": "mdi:printer-3d-nozzle-alert"
+      }
+    }
+  },
+  "services": {
+    "pause": {
+      "service": "mdi:pause"
+    },
+    "resume": {
+      "service": "mdi:play"
+    },
+    "stop": {
+      "service": "mdi:stop"
+    }
+  }
+}
