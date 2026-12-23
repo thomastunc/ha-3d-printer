@@ -81,6 +81,7 @@ In templates use `states('3d_printer.bambu_p2s')`. The short form `states.3d_pri
 ## Notes
 
 - A change of state shows at once; temperatures and progress are collected and written at most every 5 seconds, and temperatures and spools are kept out of the database. The original sensors keep their history.
+- 3D Printer is set up as a helper, because it adds its own entity type. You can find it under both *Integrations* and *Helpers*.
 - The theme variable `printer-3d-color` changes the default colour.
 - `3d_printer` is not a core domain, so Assist, Google Assistant and Alexa don't know it. If Home Assistant ever adds one, remove this integration.
 
